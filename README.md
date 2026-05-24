@@ -1,634 +1,410 @@
-# 🌊 Claude-Flow: Agent Orchestration Platform for Claude-Code 
-
 <div align="center">
 
-[![🌟 Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-code-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-code-flow)
-[![📦 NPX Ready](https://img.shields.io/npm/v/claude-flow?style=for-the-badge&logo=npm&color=blue&label=NPX%20INSTALL)](https://www.npmjs.com/package/claude-flow)
-[![✅ 95% Test Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen?style=for-the-badge&logo=codecov)](./test-results/coverage-html/index.html)
-[![🦕 Deno Powered](https://img.shields.io/badge/deno-v1.40+-blue?style=for-the-badge&logo=deno)](https://deno.land/)
-[![⚡ TypeScript](https://img.shields.io/badge/TypeScript-Strict-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![📖 Documentation](https://img.shields.io/badge/docs-comprehensive-green?style=for-the-badge&logo=gitbook)](./docs/)
-[![🛡️ MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative)](https://opensource.org/licenses/MIT)
+[![Ruflo Banner](ruflo/assets/ruflo-small.jpeg)](https://flo.ruv.io/)
+
+[![Try the UI Beta — flo.ruv.io](https://img.shields.io/badge/_Try_the_UI_Beta-flo.ruv.io-6366f1?style=for-the-badge&logoColor=white&logo=svelte)](https://flo.ruv.io/)
+[![Goal Planner — goal.ruv.io](https://img.shields.io/badge/_Goal_Planner-goal.ruv.io-8b5cf6?style=for-the-badge&logoColor=white&logo=react)](https://goal.ruv.io/)
+[![Live Agents — goal.ruv.io/agents](https://img.shields.io/badge/_Live_Agents-goal.ruv.io%2Fagents-10b981?style=for-the-badge&logoColor=white&logo=react)](https://goal.ruv.io/agents)
+
+[![npm version (ruflo)](https://img.shields.io/npm/v/ruflo?label=ruflo&style=for-the-badge&logo=npm&color=cb3837)](https://www.npmjs.com/package/ruflo)
+[![Ecosystem downloads](https://img.shields.io/badge/ecosystem%20downloads-22.2M%2B-blue?style=for-the-badge&logo=npm)](https://github.com/ruvnet/ruflo/blob/main/data/clone-data.proof.json)
+[![Git clones (14d)](https://img.shields.io/badge/git%20clones%2014d-115k-blueviolet?style=for-the-badge&logo=github)](https://github.com/ruvnet/ruflo/blob/main/data/clone-data.ledger.json)
+
+[![Star on GitHub](https://img.shields.io/github/stars/ruvnet/claude-flow?style=for-the-badge&logo=github&color=gold)](https://github.com/ruvnet/claude-flow)
+[![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-Plugin-D97757?style=for-the-badge&logoColor=white&logo=anthropic)](https://github.com/ruvnet/claude-flow)
+[![Codex Plugin](https://img.shields.io/badge/Codex-Plugin-412991?style=for-the-badge&logoColor=white&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMi4yODIgOS44MjFhNS45ODUgNS45ODUgMCAwIDAtLjUxNi00LjkxIDYuMDQ2IDYuMDQ2IDAgMCAwLTYuNTEtMi45QTYuMDY1IDYuMDY1IDAgMCAwIDQuOTgxIDQuMThhNS45ODUgNS45ODUgMCAwIDAtMy45OTggMi45IDYuMDQ2IDYuMDQ2IDAgMCAwIC43NDMgNy4wOTcgNS45OCA1Ljk4IDAgMCAwIC41MSA0LjkxMSA2LjA1MSA2LjA1MSAwIDAgMCA2LjUxNSAyLjlBNS45ODUgNS45ODUgMCAwIDAgMTMuMjYgMjRhNi4wNTYgNi4wNTYgMCAwIDAgNS43NzItNC4yMDYgNS45OSA1Ljk5IDAgMCAwIDMuOTk4LTIuOSA2LjA1NiA2LjA1NiAwIDAgMC0uNzQ3LTcuMDczek0xMy4yNiAyMi40M2E0LjQ3NiA0LjQ3NiAwIDAgMS0yLjg3Ni0xLjA0bC4xNDItLjA4IDQuNzc4LTIuNzU4YS43OTUuNzk1IDAgMCAwIC4zOTMtLjY4MXYtNi43MzdsMi4wMiAxLjE2OGEuMDcxLjA3MSAwIDAgMSAuMDM4LjA1MnY1LjU4M2E0LjUwNCA0LjUwNCAwIDAgMS00LjQ5NSA0LjQ5NHpNMy42IDE4LjMwNGE0LjQ3IDQuNDcgMCAwIDEtLjUzNS0zLjAxNGwuMTQyLjA4NSA0Ljc4MyAyLjc1OWEuNzcxLjc3MSAwIDAgMCAuNzgxIDBsNS44NDMtMy4zNjl2Mi4zMzJhLjA4LjA4IDAgMCAxLS4wMzMuMDYyTDkuNzQgMTkuOTVhNC41IDQuNSAwIDAgMS02LjE0LTEuNjQ2ek0yLjM0IDcuODk2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY2LTEuOTczVjExLjZhLjc2Ni43NjYgMCAwIDAgLjM4OC42NzdsNS44MTUgMy4zNTQtMi4wMiAxLjE2OGEuMDc2LjA3NiAwIDAgMS0uMDcyIDBsLTQuODMtMi43ODZBNC41MDQgNC41MDQgMCAwIDEgMi4zNCA3Ljg3MnptMTYuNTk3IDMuODU1LTUuODMzLTMuMzg3IDIuMDE2LTEuMTY1YS4wNzYuMDc2IDAgMCAxIC4wNzEgMGw0LjgzIDIuNzkxYTQuNDk0IDQuNDk0IDAgMCAxLS42NzYgOC4xMDR2LTUuNjc3YS43OS43OSAwIDAgMC0uNDA3LS42Njd6bTIuMDEtMy4wMjMtLjE0MS0uMDg1LTQuNzc0LTIuNzgyYS43NzYuNzc2IDAgMCAwLS43ODUgMEw5LjQwOSA5LjIzVjYuODk3YS4wNjYuMDY2IDAgMCAxIC4wMjgtLjA2Mmw0LjgzLTIuNzg3YTQuNDk5IDQuNDk5IDAgMCAxIDYuNjggNC42NnpNOC4zMDcgMTIuODYzbC0yLjAyLTEuMTY0YS4wOC4wOCAwIDAgMS0uMDM4LS4wNTdWNi4wNzRhNC40OTkgNC40OTkgMCAwIDEgNy4zNzYtMy40NTRsLS4xNDIuMDgtNC43NzggMi43NThhLjc5NS43OTUgMCAwIDAtLjM5My42ODJ6bTEuMDk3LTIuMzY2IDIuNjAyLTEuNSAyLjYwNyAxLjV2Mi45OTlsLTIuNTk3IDEuNS0yLjYwNy0xLjVaIi8%2BPC9zdmc%2B)](https://www.npmjs.com/package/@claude-flow/codex)
+[![🕸️ RuVector Graph Ai](https://img.shields.io/badge/RuVector_Agentic-DB-06b6d4?style=for-the-badge&logoColor=white&logo=graphql)](https://github.com/ruvnet/ruvector)
+
+[![ruFlo Summit — Budapest, June 2–3, 2026](v3/docs/assets/ruFlo-Summit.jpg)](https://github.com/ruvnet/ruflo/issues/1967)
+
+# Ruflo
+
+**Multi-agent AI orchestration for Claude Code**
 
 </div>
 
+Orchestrate 100+ specialized AI agents across machines, teams, and trust boundaries. Ruflo adds coordinated swarms, self-learning memory, federated comms, and enterprise security to Claude Code — so agents don't just run, they collaborate.
 
-## 🎯 **Transform Your Development Workflow**
+### Why Ruflo?
 
-**Claude-Flow** is the ultimate multi-terminal orchestration platform that revolutionizes how you work with Claude Code. Imagine coordinating **dozens of AI agents** simultaneously, each working on different aspects of your project while sharing knowledge through an intelligent memory bank.
+> Claude Flow is now Ruflo — named by [`rUv`](https://ruv.io), who loves Rust, flow states, and building things that feel inevitable. The "Ru" is the rUv. The "flo" is working until 3am. Underneath, powered by [`Cognitum.One`](https://cognitum.one/?RuFlo) agentic architecture, running a supercharged Rust based AI engine, embeddings, memory, and plugin system.
 
-> 🔥 **One command to rule them all**: `npx claude-flow` - Deploy a full AI agent coordination system in seconds!
 
-### 🌟 **Why Claude-Flow?**
+### What Ruflo Does
 
-- **🚀 10x Faster Development**: Parallel AI agent execution with intelligent task distribution
-- **🧠 Persistent Memory**: Agents learn and share knowledge across sessions
-- **🔄 Zero Configuration**: Works out-of-the-box with sensible defaults
-- **⚡ VSCode Native**: Seamless integration with your favorite IDE
-- **🔒 Enterprise Ready**: Production-grade security, monitoring, and scaling
-- **🌐 MCP Compatible**: Full Model Context Protocol support for tool integration
+One `npx ruvflo init` gives Claude Code a nervous system: agents self-organize into swarms, learn from every task, remember across sessions, and — with federation — securely talk to agents on other machines without leaking data. You keep writing code. Ruflo handles the coordination.
 
-## 📦 **Installation**
+```
+Self-Learning / Self-Optimizing Agent Architecture
 
-```bash
-# 🚀 Get started in 30 seconds
-npx claude-flow init
-npx claude-flow start
-
-# 🤖 Spawn a research team
-npx claude-flow agent spawn researcher --name "Senior Researcher"
-npx claude-flow agent spawn analyst --name "Data Analyst"
-npx claude-flow agent spawn implementer --name "Code Developer"
-
-# 📋 Create and execute tasks
-npx claude-flow task create research "Research AI optimization techniques"
-npx claude-flow task list
-
-# 📊 Monitor in real-time
-npx claude-flow status
-npx claude-flow monitor
+User --> Ruflo (CLI/MCP) --> Router --> Swarm --> Agents --> Memory --> LLM Providers
+                          ^                           |
+                          +---- Learning Loop <-------+
 ```
 
-## 🏗️ **Core Features**
-
-<table>
-<tr>
-<td width="33%" align="center">
-
-### 🤖 **Multi-Agent Orchestration**
-Coordinate dozens of AI agents with different specializations, each running in isolated terminal sessions with intelligent load balancing.
-
-</td>
-<td width="33%" align="center">
-
-### 🧠 **Intelligent Memory Bank**
-Advanced CRDT-based memory system with SQLite performance and Markdown readability. Agents learn and share knowledge across sessions.
-
-</td>
-<td width="33%" align="center">
-
-### ⚡ **Terminal Virtualization**
-Native VSCode integration with terminal pooling, session recycling, and cross-platform shell support (Bash, Zsh, PowerShell, CMD).
-
-</td>
-</tr>
-<tr>
-<td width="33%" align="center">
-
-### 🎯 **Smart Task Scheduling**
-Priority-based task queues with dependency resolution, deadlock detection, and automatic retry with exponential backoff.
-
-</td>
-<td width="33%" align="center">
-
-### 🔒 **Enterprise Security**
-Token-based authentication, rate limiting, circuit breakers, audit logging, and role-based access control.
-
-</td>
-<td width="33%" align="center">
-
-### 🌐 **MCP Integration**
-Full Model Context Protocol support with stdio and HTTP transports, enabling seamless integration with external tools.
-
-</td>
-</tr>
-</table>
-
-## ⚡ **Quick Start**
-
-### 🎯 **Option 1: NPX (Recommended)**
-```bash
-# Install and run in one command
-npx claude-flow
-
-# Or install globally for repeated use
-npm install -g claude-flow
-claude-flow --version
-```
-
-### 🦕 **Option 2: Deno (For Developers)**
-```bash
-# Install via Deno
-deno install --allow-all --name claude-flow \
-  https://raw.githubusercontent.com/ruvnet/claude-code-flow/main/src/cli/index.ts
-
-# Or run directly
-deno run --allow-all \
-  https://raw.githubusercontent.com/ruvnet/claude-code-flow/main/src/cli/index.ts
-```
-
-### 🔧 **Option 3: From Source (For Contributors)**
-```bash
-git clone https://github.com/ruvnet/claude-code-flow.git
-cd claude-code-flow
-deno task build && deno task install
-```
-
-## 📚 **Documentation**
-
-Comprehensive documentation is available to help you get the most out of Claude-Flow:
-
-- **[Getting Started Guide](./docs/01-getting-started.md)** - Quick setup and first steps
-- **[Architecture Overview](./docs/02-architecture-overview.md)** - System design and components
-- **[Configuration Guide](./docs/03-configuration-guide.md)** - Detailed configuration options
-- **[Agent Management](./docs/04-agent-management.md)** - Working with AI agents
-- **[Task Coordination](./docs/05-task-coordination.md)** - Task scheduling and workflows
-- **[Memory Bank Usage](./docs/06-memory-bank-usage.md)** - Persistent memory system
-- **[MCP Integration](./docs/07-mcp-integration.md)** - Model Context Protocol tools
-- **[Terminal Management](./docs/08-terminal-management.md)** - Terminal pooling and sessions
-- **[Troubleshooting](./docs/09-troubleshooting.md)** - Common issues and solutions
-- **[Advanced Usage](./docs/10-advanced-usage.md)** - Power user features
-- **[CLI Reference](./docs/cli-reference.md)** - Complete command documentation
-
-## 💡 **Quick Start Guide**
-
-### 1. **Initialize Claude Code Integration**
-```bash
-npx claude-flow init
-```
-This creates:
-- `CLAUDE.md` - Claude Code configuration
-- `memory-bank.md` - Memory system documentation
-- `coordination.md` - Agent coordination documentation
-- Memory folder structure with placeholders
-
-### 2. **Start the Orchestrator**
-```bash
-npx claude-flow start
-# Or run as daemon
-npx claude-flow start --daemon
-```
-
-### 3. **Spawn Agents**
-```bash
-# Spawn different agent types
-npx claude-flow agent spawn researcher --name "Research Assistant"
-npx claude-flow agent spawn implementer --name "Code Developer"
-npx claude-flow agent spawn coordinator --name "Project Manager"
-```
-
-### 4. **Create and Execute Tasks**
-```bash
-# Create tasks with priorities
-npx claude-flow task create research "Analyze market trends" --priority 8
-npx claude-flow task create code "Implement authentication" --priority 9
-
-# List active tasks
-npx claude-flow task list --verbose
-```
-
-### 5. **Spawn Claude Instances** 🆕
-```bash
-# Spawn Claude with specific configuration
-npx claude-flow claude spawn "implement user authentication" --research --parallel
-
-# Run with custom tools
-npx claude-flow claude spawn "fix payment bug" --tools "View,Edit,Bash" --no-permissions
-
-# Execute batch workflow
-npx claude-flow claude batch examples/claude-workflow.json --dry-run
-```
-
-### 6. **Monitor System Status**
-```bash
-# Check system health
-npx claude-flow status
-
-# Real-time monitoring
-npx claude-flow monitor
-
-# View MCP tools
-npx claude-flow mcp tools
-```
-
-## Architecture
-
-Claude-Flow uses a modular architecture with the following components:
-
-- **Orchestrator**: Central coordinator managing all system components
-- **Terminal Manager**: Handles terminal sessions with pooling and recycling
-- **Memory Manager**: Persistent storage with caching and indexing
-- **Coordination Manager**: Task scheduling and resource management
-- **MCP Server**: Tool integration via Model Context Protocol
-
-## Configuration
-
-Default configuration file (`claude-flow.config.json`):
-
-```json
-{
-  "orchestrator": {
-    "maxConcurrentAgents": 10,
-    "taskQueueSize": 100,
-    "healthCheckInterval": 30000,
-    "shutdownTimeout": 30000
-  },
-  "terminal": {
-    "type": "auto",
-    "poolSize": 5,
-    "recycleAfter": 10,
-    "healthCheckInterval": 60000,
-    "commandTimeout": 300000
-  },
-  "memory": {
-    "backend": "hybrid",
-    "cacheSizeMB": 100,
-    "syncInterval": 5000,
-    "conflictResolution": "crdt",
-    "retentionDays": 30
-  },
-  "coordination": {
-    "maxRetries": 3,
-    "retryDelay": 1000,
-    "deadlockDetection": true,
-    "resourceTimeout": 60000,
-    "messageTimeout": 30000
-  },
-  "mcp": {
-    "transport": "stdio",
-    "port": 3000,
-    "tlsEnabled": false
-  },
-  "logging": {
-    "level": "info",
-    "format": "json",
-    "destination": "console"
-  }
-}
-```
-
-## Agent Types
-
-Claude-Flow supports multiple agent types:
-
-- **Coordinator**: Plans and delegates tasks to other agents
-- **Researcher**: Gathers and analyzes information
-- **Implementer**: Writes code and creates solutions
-- **Analyst**: Identifies patterns and generates insights
-- **Custom**: User-defined agent types
-
-## 🛠️ **CLI Commands**
-
-Claude-Flow provides a comprehensive CLI for managing your AI orchestration system. For detailed command documentation, see the [CLI Reference](./docs/cli-reference.md).
-
-### 🌐 **Global Options**
-- `-c, --config <path>`: Path to configuration file
-- `-v, --verbose`: Enable verbose logging
-- `--log-level <level>`: Set log level (debug, info, warn, error)
-- `--version`: Show version information
-- `--help`: Show help for any command
-
-### 📋 **Core Commands**
-
-#### `init` - Initialize Claude Code Integration
-```bash
-npx claude-flow init [options]
-  -f, --force               Overwrite existing files
-  -m, --minimal             Create minimal configuration files
-```
-Creates CLAUDE.md, memory-bank.md, coordination.md, and folder structure.
-
-#### `start` - Start Orchestration System
-```bash
-npx claude-flow start [options]
-  -d, --daemon              Run as daemon in background
-  -p, --port <port>         MCP server port (default: 3000)
-```
-
-#### `status` - Show System Status
-```bash
-npx claude-flow status [options]
-  -v, --verbose             Show detailed status information
-```
-
-#### `agent` - Manage AI Agents
-```bash
-npx claude-flow agent <subcommand>
-  spawn <type>              Spawn a new agent (researcher/implementer/analyst/coordinator)
-    --name <name>           Agent name
-    --priority <1-10>       Agent priority
-    --max-tasks <n>         Max concurrent tasks
-  list                      List all active agents
-  info <agent-id>          Get detailed agent information
-  terminate <agent-id>      Terminate an agent
-```
-
-#### `task` - Manage Tasks
-```bash
-npx claude-flow task <subcommand>
-  create <type> <desc>      Create a new task
-    --priority <1-10>       Task priority
-    --deps <task-ids>       Comma-separated dependency IDs
-  list                      List all tasks
-    --verbose               Show task descriptions
-  status <task-id>          Get task status
-  cancel <task-id>          Cancel a task
-  workflow <file>           Execute workflow from file
-    --async                 Run workflow asynchronously
-```
-
-#### `memory` - Manage Memory Bank
-```bash
-npx claude-flow memory <subcommand>
-  query <search>            Search memory entries
-    --namespace <ns>        Filter by namespace
-    --limit <n>             Limit results
-  store <key> <value>       Store information
-    --namespace <ns>        Target namespace
-  export <file>             Export memory to file
-  import <file>             Import memory from file
-  stats                     Show memory statistics
-  cleanup                   Clean up old entries
-    --days <n>              Entries older than n days
-```
-
-#### `mcp` - MCP Server Management
-```bash
-npx claude-flow mcp <subcommand>
-  status                    Show MCP server status
-  tools                     List available MCP tools
-  config                    Show MCP configuration
-  logs                      View MCP server logs
-    --lines <n>             Number of log lines (default: 50)
-```
-
-#### `monitor` - Real-time Monitoring
-```bash
-npx claude-flow monitor [options]
-  -i, --interval <seconds>  Update interval (default: 2)
-  -c, --compact             Compact view mode
-  -f, --focus <component>   Focus on specific component
-```
-
-#### `claude` - Spawn Claude Instances 🆕
-```bash
-npx claude-flow claude <subcommand>
-  spawn <task>              Spawn Claude with specific configuration
-    -t, --tools <tools>     Allowed tools (comma-separated)
-    --no-permissions        Use --dangerously-skip-permissions flag
-    -c, --config <file>     MCP config file path
-    -m, --mode <mode>       Development mode (full/backend-only/frontend-only/api-only)
-    --parallel              Enable parallel execution with BatchTool
-    --research              Enable web research with WebFetchTool
-    --coverage <n>          Test coverage target percentage (default: 80)
-    --commit <freq>         Commit frequency (phase/feature/manual)
-    -v, --verbose           Enable verbose output
-    -d, --dry-run           Show what would be executed without running
-    
-  batch <workflow-file>     Execute multiple Claude instances from workflow
-    --dry-run               Show what would be executed without running
-```
-
-#### `config` - Configuration Management
-```bash
-npx claude-flow config <subcommand>
-  show                      Show current configuration
-  get <path>                Get specific config value
-  set <path> <value>        Set config value
-  init [file]               Initialize config file
-  validate <file>           Validate config file
-```
-
-#### `session` - Session Management
-```bash
-npx claude-flow session <subcommand>
-  list                      List active sessions
-  info <session-id>         Get session information
-  terminate <session-id>    End a session
-```
-
-#### `workflow` - Workflow Execution
-```bash
-npx claude-flow workflow <file> [options]
-  --validate                Validate workflow without executing
-  --async                   Run workflow asynchronously
-  --watch                   Watch workflow progress
-```
-
-#### `help` - Get Help
-```bash
-npx claude-flow help [command]
-```
-
-### 🎯 **Common Use Cases**
-
-**Research Project Setup:**
-```bash
-npx claude-flow init
-npx claude-flow start --daemon
-npx claude-flow agent spawn researcher --name "Senior Researcher" --priority 8
-npx claude-flow agent spawn analyst --name "Data Analyst" --priority 7
-npx claude-flow task create research "Analyze competitor landscape" --priority 9
-npx claude-flow monitor
-```
-
-**Code Development Workflow:**
-```bash
-npx claude-flow agent spawn implementer --name "Backend Dev" --max-tasks 3
-npx claude-flow agent spawn implementer --name "Frontend Dev" --max-tasks 3
-npx claude-flow agent spawn coordinator --name "Tech Lead"
-npx claude-flow workflow development-pipeline.json --watch
-```
-
-**Memory Operations:**
-```bash
-npx claude-flow memory store "project-requirements" "Authentication using JWT" --namespace project
-npx claude-flow memory query "authentication" --namespace project
-npx claude-flow memory export project-knowledge.json
-```
-
-## Workflow Example
-
-Create a workflow file (`example-workflow.json`):
-
-```json
-{
-  "name": "Research and Analysis Workflow",
-  "tasks": [
-    {
-      "id": "research-1",
-      "type": "research",
-      "description": "Research quantum computing basics",
-      "assignTo": "researcher"
-    },
-    {
-      "id": "analyze-1",
-      "type": "analysis",
-      "description": "Analyze research findings",
-      "dependencies": ["research-1"],
-      "assignTo": "analyst"
-    },
-    {
-      "id": "report-1",
-      "type": "report",
-      "description": "Generate summary report",
-      "dependencies": ["analyze-1"],
-      "assignTo": "coordinator"
-    }
-  ]
-}
-```
-
-Execute the workflow:
-```bash
-claude-flow task workflow example-workflow.json
-```
-
-## Development
-
-### Prerequisites
-- Deno 1.38+ or Node.js 16+
-- Git
-
-### Setup
-```bash
-git clone https://github.com/ruvnet/claude-code-flow.git
-cd claude-flow
-deno task dev
-```
-
-### Testing
-```bash
-deno task test
-```
-
-### Building
-```bash
-deno task build
-```
-
-## API Usage
-
-Claude-Flow can also be used programmatically:
-
-```typescript
-import { Orchestrator } from 'claude-flow';
-
-const orchestrator = new Orchestrator(config);
-await orchestrator.initialize();
-
-// Spawn an agent
-const sessionId = await orchestrator.spawnAgent({
-  id: 'agent-1',
-  name: 'Research Agent',
-  type: 'researcher',
-  // ... other properties
-});
-
-// Create and assign a task
-await orchestrator.assignTask({
-  id: 'task-1',
-  type: 'research',
-  description: 'Research AI trends',
-  // ... other properties
-});
-```
-
-## Contributing
-
-Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) for details.
-
-## License
-
-MIT License - see [LICENSE](LICENSE) file for details.
-
-## 🔌 **Integration with Claude Code**
-
-Claude-Flow seamlessly integrates with Claude Code through the `CLAUDE.md` file created by `npx claude-flow init`. This enables:
-
-- **Automatic Context Loading**: Claude Code reads your project configuration
-- **Build Command Integration**: All build/test commands are available to Claude
-- **Memory Persistence**: Claude remembers context across sessions
-- **SPARC Methodology**: Built-in support for structured AI development
-
-Use with Claude Code:
-```bash
-# Initialize integration
-npx claude-flow init
-
-# Use with Claude Code SDK
-claude --dangerously-skip-permissions
-
-# Claude will automatically use the configuration from CLAUDE.md
-```
-
-## 🏢 **Enterprise Features**
-
-- **🔐 Security**: Token-based auth, rate limiting, audit logging
-- **📊 Monitoring**: Real-time metrics, performance tracking, health checks
-- **🔄 Reliability**: Circuit breakers, automatic retries, graceful degradation
-- **📈 Scalability**: Horizontal scaling, load balancing, resource pooling
-- **🛡️ Compliance**: Audit trails, data retention policies, access controls
-
-## 📖 **Resources**
-
-### Documentation
-- **[Complete Documentation](./docs/)** - All guides and references
-- **[API Documentation](./docs/api/)** - Programmatic usage
-- **[Examples](./examples/)** - Sample configurations and workflows
-- **[Memory System Docs](./memory/docs/)** - In-depth memory bank documentation
-
-### Community & Support
-- **[GitHub Issues](https://github.com/ruvnet/claude-code-flow/issues)** - Bug reports and feature requests
-- **[GitHub Discussions](https://github.com/ruvnet/claude-code-flow/discussions)** - Community forum
-- **[Discord Server](https://discord.gg/claude-flow)** - Real-time chat and support
-- **[Stack Overflow](https://stackoverflow.com/questions/tagged/claude-flow)** - Q&A
-
-### Tutorials & Guides
-- **[Video Tutorials](https://youtube.com/claude-flow)** - Step-by-step video guides
-- **[Blog Posts](https://claude-flow.dev/blog)** - Tips, tricks, and use cases
-- **[Case Studies](https://claude-flow.dev/case-studies)** - Real-world implementations
-
-## 🚀 **Roadmap**
-
-### Q1 2025
-- [x] Initial release with core orchestration
-- [x] Memory bank implementation
-- [x] MCP integration
-- [x] Claude Code integration (`init` command)
-- [ ] Web UI for visual orchestration
-- [ ] Plugin system for custom agent types
-
-### Q2 2025
-- [ ] Distributed orchestration support
-- [ ] Enhanced monitoring dashboard
-- [ ] Integration with more AI models
-- [ ] Workflow templates library
-- [ ] Cloud deployment options
-
-### Q3 2025
-- [ ] Enterprise SSO integration
-- [ ] Advanced analytics and reporting
-- [ ] Multi-tenant support
-- [ ] GraphQL API
-- [ ] Mobile app for monitoring
-
-## 🤝 **Contributing**
-
-We welcome contributions! See our [Contributing Guide](CONTRIBUTING.md) for:
-- Code of Conduct
-- Development setup
-- Submission guidelines
-- Coding standards
-- Testing requirements
-
-## 📄 **License**
-
-MIT License - see [LICENSE](LICENSE) file for details.
-
-## 🙏 **Acknowledgments**
-
-- Built on top of Claude Code and Anthropic's Claude AI
-- Inspired by the SPARC methodology
-- Thanks to all contributors and the Claude community
-
-## 📊 **Stats**
-
-![GitHub stars](https://img.shields.io/github/stars/ruvnet/claude-code-flow?style=social)
-![npm downloads](https://img.shields.io/npm/dm/claude-flow)
-![Contributors](https://img.shields.io/github/contributors/ruvnet/claude-code-flow)
-![Last commit](https://img.shields.io/github/last-commit/ruvnet/claude-code-flow)
+> **New to Ruflo?** You don't need to learn 314 MCP tools or 26 CLI commands. After `init`, just use Claude Code normally -- the hooks system automatically routes tasks, learns from successful patterns, and coordinates agents in the background.
 
 ---
 
-Built with ❤️ by [rUv](https://github.com/ruvnet) for the Claude community
+![Ruflo Plugins](./ruflo-plugins.gif)
+
+## Quick Start
+
+There are **two different install paths** with very different surface areas. Pick based on what you need (#1744):
+
+| | **Claude Code Plugin** | **CLI install (`npx ruflo init`)** |
+|---|---|---|
+| What it gives you | Slash commands + a few skills + agent definitions per-plugin | Full Ruflo loop — 98 agents, 60+ commands, 30 skills, MCP server, hooks, daemon |
+| Files in your workspace | **Zero** | `.claude/`, `.claude-flow/`, `CLAUDE.md`, helpers, settings |
+| MCP server registered | **No** (`memory_store`, `swarm_init`, etc. unavailable to Claude) | Yes |
+| Hooks installed | No | Yes |
+| Best for | Try a single plugin's commands without committing to the full install | Production use — everything works as documented |
+
+### Path A — Claude Code Plugins (lite, slash commands only)
+
+```bash
+# Add the marketplace
+/plugin marketplace add ruvnet/ruflo
+
+# Install core + any plugins you need
+/plugin install ruflo-core@ruflo
+/plugin install ruflo-swarm@ruflo
+/plugin install ruflo-rag-memory@ruflo
+/plugin install ruflo-neural-trader@ruflo
+```
+
+This adds slash commands and agent definitions only. The Ruflo MCP server is NOT registered, so `memory_store`, `swarm_init`, `agent_spawn`, etc. won't be callable from Claude. For the full loop, use Path B below.
+
+<details>
+<summary><strong>🔌 All 33 plugins</strong></summary>
+
+#### Core & Orchestration
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-core**](plugins/ruflo-core/README.md) | Foundation — server, health checks, plugin discovery |
+| [**ruflo-swarm**](plugins/ruflo-swarm/README.md) | Coordinate multiple agents as a team |
+| [**ruflo-autopilot**](plugins/ruflo-autopilot/README.md) | Let agents run autonomously in a loop |
+| [**ruflo-loop-workers**](plugins/ruflo-loop-workers/README.md) | Schedule background tasks on a timer |
+| [**ruflo-workflows**](plugins/ruflo-workflows/README.md) | Reusable multi-step task templates |
+| [**ruflo-federation**](plugins/ruflo-federation/README.md) | Agents on different machines collaborate securely |
+
+#### Memory & Knowledge
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-agentdb**](plugins/ruflo-agentdb/README.md) | Fast vector database for agent memory |
+| [**ruflo-rag-memory**](plugins/ruflo-rag-memory/README.md) | Smart retrieval — hybrid search, graph hops, diversity ranking |
+| [**ruflo-rvf**](plugins/ruflo-rvf/README.md) | Save and restore agent memory across sessions |
+| [**ruflo-ruvector**](plugins/ruflo-ruvector/README.md) | [`ruvector`](https://npmjs.com/package/ruvector) — GPU-accelerated search, Graph RAG, 103 tools |
+| [**ruflo-knowledge-graph**](plugins/ruflo-knowledge-graph/README.md) | Build and traverse entity relationship maps |
+
+#### Intelligence & Learning
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-intelligence**](plugins/ruflo-intelligence/README.md) | Agents learn from past successes and get smarter |
+| [**ruflo-graph-intelligence**](plugins/ruflo-graph-intelligence/) | Sublinear graph reasoning — PageRank, delta updates, complexity-aware execution (ADR-123) |
+| [**ruflo-daa**](plugins/ruflo-daa/README.md) | Dynamic agent behavior and cognitive patterns |
+| [**ruflo-ruvllm**](plugins/ruflo-ruvllm/README.md) | Run local LLMs (Ollama, etc.) with smart routing |
+| [**ruflo-goals**](plugins/ruflo-goals/README.md) | Break big goals into plans and track progress |
+
+#### Code Quality & Testing
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-testgen**](plugins/ruflo-testgen/README.md) | Find missing tests and generate them automatically |
+| [**ruflo-browser**](plugins/ruflo-browser/README.md) | Automate browser testing with Playwright |
+| [**ruflo-jujutsu**](plugins/ruflo-jujutsu/README.md) | Analyze git diffs, score risk, suggest reviewers |
+| [**ruflo-docs**](plugins/ruflo-docs/README.md) | Generate and maintain documentation automatically |
+
+#### Security & Compliance
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-security-audit**](plugins/ruflo-security-audit/README.md) | Scan for vulnerabilities and CVEs |
+| [**ruflo-aidefence**](plugins/ruflo-aidefence/README.md) | Block prompt injection, detect PII, safety scanning |
+
+#### Architecture & Methodology
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-adr**](plugins/ruflo-adr/README.md) | Track architecture decisions with a living record |
+| [**ruflo-ddd**](plugins/ruflo-ddd/README.md) | Scaffold domain-driven design — contexts, aggregates, events |
+| [**ruflo-sparc**](plugins/ruflo-sparc/README.md) | Guided 5-phase development methodology with quality gates |
+
+#### DevOps & Observability
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-migrations**](plugins/ruflo-migrations/README.md) | Manage database schema changes safely |
+| [**ruflo-observability**](plugins/ruflo-observability/README.md) | Structured logs, traces, and metrics in one place |
+| [**ruflo-cost-tracker**](plugins/ruflo-cost-tracker/README.md) | Track token usage, set budgets, get cost alerts |
+
+#### Extensibility
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-agent**](plugins/ruflo-agent/README.md) | Run agents — local WASM sandbox (rvagent) + Anthropic Claude Managed Agents (cloud) |
+| [**ruflo-plugin-creator**](plugins/ruflo-plugin-creator/README.md) | Scaffold, validate, and publish your own plugins |
+
+#### Domain-Specific
+
+| Plugin | What it does |
+|--------|-------------|
+| [**ruflo-iot-cognitum**](plugins/ruflo-iot-cognitum/README.md) | IoT device management — trust scoring, anomaly detection, fleets |
+| [**ruflo-neural-trader**](plugins/ruflo-neural-trader/README.md) | [`neural-trader`](https://npmjs.com/package/neural-trader) — AI trading with 4 agents, backtesting, 112+ tools |
+| [**ruflo-market-data**](plugins/ruflo-market-data/README.md) | Ingest market data, vectorize OHLCV, detect patterns |
+
+</details>
+
+### CLI Install
+
+**macOS / Linux / WSL / Git-Bash:**
+
+```bash
+# One-line install (POSIX shells only — see Windows note below)
+curl -fsSL https://cdn.jsdelivr.net/gh/ruvnet/ruflo@main/scripts/install.sh | bash
+```
+
+**All platforms (including native Windows PowerShell / cmd):**
+
+```bash
+# Interactive setup wizard — runs identically on every platform
+npx ruflo@latest init wizard
+
+# Quick non-interactive init
+# npx ruflo@latest init
+
+# Or install globally
+npm install -g ruflo@latest
+```
+
+> 💡 **Windows users:** the `curl ... | bash` form needs a POSIX shell (Git-Bash, WSL, MSYS). The `npx ruflo@latest init wizard` line works natively in PowerShell and cmd. If you hit an `'bash' is not recognized` error, use the `npx` line instead — both end up running the same init flow.
+
+### MCP Server
+
+```bash
+# Add Ruflo as an MCP server in Claude Code (canonical form, matches USERGUIDE.md)
+claude mcp add ruflo -- npx ruflo@latest mcp start
+```
+
+---
+
+## What You Get
+
+| Capability | Description |
+|------------|-------------|
+| 🤖 **100+ Agents** | Specialized agents for coding, testing, security, docs, architecture |
+| 📡 **Comms Layer** | Zero-trust federation — agents across machines/orgs discover, authenticate, and exchange work securely |
+| 🐝 **Swarm Coordination** | Hierarchical, mesh, and adaptive topologies with consensus |
+| 🧠 **Self-Learning** | SONA neural patterns, ReasoningBank, trajectory learning |
+| 💾 **Vector Memory** | HNSW-indexed AgentDB with 150x-12,500x faster search |
+| ⚡ **Background Workers** | 12 auto-triggered workers (audit, optimize, testgaps, etc.) |
+| 🧩 **Plugin Marketplace** | 32 native Claude Code plugins + 21 npm plugins |
+| 🔌 **Multi-Provider** | Claude, GPT, Gemini, Cohere, Ollama with smart routing |
+| 🛡️ **Security** | AIDefence, input validation, CVE remediation, path traversal prevention |
+| 🌐 **Agent Federation** | Cross-installation agent collaboration with zero-trust security |
+| 💬 **[Web UI Beta](https://flo.ruv.io/)** | Multi-model chat at flo.ruv.io with parallel MCP tool calling and an in-browser WASM tool gallery |
+| 🎯 **[RuFlo Research](https://goal.ruv.io/)** | GOAP A\* planner at goal.ruv.io — plain-English goals → executable agent plans, with a live agent dashboard at [/agents](https://goal.ruv.io/agents) |
+
+<p align="center">
+  <a href="https://flo.ruv.io/">
+    <img src="v3/docs/assets/ruVocal.png" alt="RuFlo Web UI executing parallel MCP tool calls at flo.ruv.io — ruflo__memory_store and ruflo__memory_search firing in a single model turn with the 'Step 1 — 2 tools completed' parallel-execution indicator, thinking process panel visible, Qwen 3.6 Max as the active model. Multi-agent AI chat with Model Context Protocol (MCP) tool calling, persistent vector memory via AgentDB + HNSW, swarm coordination, and 6 frontier models including Claude Sonnet 4.6, Gemini 2.5 Pro, and OpenAI through OpenRouter." width="100%" />
+  </a>
+</p>
+
+### Web UI (Beta) — self-hostable, hosted demo at [flo.ruv.io](https://flo.ruv.io/)
+
+**RuFlo's web UI is a multi-model AI chat with built-in Model Context Protocol (MCP) tool calling.** Talk to Qwen, Claude, Gemini, or OpenAI while RuFlo invokes the same MCP tools the CLI uses — agent orchestration, persistent memory, swarm coordination, code review, GitHub ops — directly from chat. No install, no API key needed to try it.
+
+| | What it is | Why it matters |
+|---|------------|----------------|
+| 🧠 | **Any model, local or remote** | 6 curated frontier models out-of-the-box — Qwen 3.6 Max (default), Claude Sonnet 4.6, Claude Haiku 4.5, Gemini 2.5 Pro, Gemini 2.5 Flash, OpenAI — via OpenRouter. Add your own: any OpenAI-compatible endpoint (vLLM, Ollama, LM Studio, Together, Groq, self-hosted). |
+| 🦾 | **ruvLLM self-learning AI** | Native support for [ruvLLM](https://github.com/ruvnet/RuVector/tree/main/examples/ruvLLM) (lives in `ruvnet/RuVector/examples/ruvLLM`) — RuFlo's self-improving local model layer. Routes to MicroLoRA adapters, learns from your trajectories via SONA, and stays on your machine. Pair with the cloud models or run fully offline. |
+| 🛠️ | **~210 tools, ready to call** | 5 server groups (Core, Intelligence, Agents, Memory, DevTools) plus an 18-tool gallery that runs entirely in your browser — works offline. |
+| 🔌 | **Bring your own MCP servers** | Click the **MCP (n)** pill in the chat input → *Add Server* and paste any MCP endpoint (HTTP, SSE, or stdio). Your tools join RuFlo's native ones in the same parallel-execution flow. Run a local MCP server on `localhost:3000` and it just works. |
+| ⚡ | **Tools run in parallel** | One model response can fire 4–6+ tools at the same time. The UI shows them as cards with a *Step 1 — 2 tools completed* badge so you can see exactly what ran. |
+| 💾 | **Memory that sticks** | Say *"remember my favorite color is indigo"* and ask weeks later — RuFlo recalls it. Backed by AgentDB + HNSW vector search (≥150× faster than brute force). |
+| 📘 | **Built-in capabilities tour** | Click the question-mark icon in the sidebar — a "RuFlo Capabilities" modal opens with the full tool list, model strengths, architecture, and keyboard shortcuts. |
+| 🏠 | **Self-hostable** | Web UI is shipped as Docker (`ruflo/src/ruvocal/Dockerfile`) with embedded Mongo. Deploy to your own Cloud Run / Fly / Kubernetes / docker-compose. The hosted [flo.ruv.io](https://flo.ruv.io/) demo is one option; running your own is fully supported. |
+| 🚀 | **Zero install to try** | Open the hosted URL, pick a model, type a question. That's the whole onboarding. |
+
+**Try the hosted demo:** [https://flo.ruv.io/](https://flo.ruv.io/) — no account, no API key. **Run your own:** the source lives in [`ruflo/src/ruvocal/`](ruflo/src/ruvocal/) with a multi-stage Dockerfile (`INCLUDE_DB=true` builds in MongoDB) and a `cloudbuild.yaml` for Google Cloud Run. See [ADR-033](ruflo/docs/adr/ADR-033-RUVOCAL-WASM-MCP-INTEGRATION.md) for the architecture and [issue #1689](https://github.com/ruvnet/ruflo/issues/1689) for the roadmap.
+
+<p align="center">
+  <a href="https://goal.ruv.io/agents">
+    <img src="v3/docs/assets/goal.png" alt="goal.ruv.io/agents — RuFlo Goal-Oriented Action Planning (GOAP) UI for autonomous AI agents. Visual goal decomposition, A* search through state spaces, multi-agent task assignment, and live agent telemetry." width="100%" />
+  </a>
+</p>
+
+### Goal Planner UI — autonomous agents at [goal.ruv.io](https://goal.ruv.io/)
+
+**Turn high-level goals into executable agent plans.** `goal.ruv.io` is RuFlo's hosted Goal-Oriented Action Planning (GOAP) front-end — describe an outcome in plain English and watch RuFlo decompose it into preconditions, actions, and an A* path through state space, then dispatch the work to live agents at [`/agents`](https://goal.ruv.io/agents).
+
+| | What it is | Why it matters |
+|---|------------|----------------|
+| 🎯 | **Plain-English goals** | Type *"ship the auth refactor with tests and a PR"* — RuFlo extracts the success criteria, the constraints, and the implicit preconditions. No JSON, no DSL. |
+| 🧭 | **GOAP A\* planner** | Classic gaming-AI planning ported to software work: state-space search through actions with preconditions/effects to find the shortest viable path. Replans on the fly when state changes. |
+| 🤖 | **Live agent dashboard** | [goal.ruv.io/agents](https://goal.ruv.io/agents) shows every spawned agent — role, current step, memory namespace, token budget, status. Click in to inspect trajectories, kill runaway workers, or reassign. |
+| 🌳 | **Visual plan tree** | Goals render as collapsible action trees with progress, blocked branches, and rollbacks highlighted. See *exactly* why an agent picked a path — no opaque chain-of-thought. |
+| ♻️ | **Adaptive replanning** | When an action fails or new info arrives, the planner re-runs A\* from the current state instead of restarting. Failures become learning, not loops. |
+| 🧠 | **Shared memory + SONA** | Plans, trajectories, and outcomes flow into AgentDB. Future plans retrieve past solutions via HNSW — the planner gets smarter with every run. |
+| 🔗 | **Wired to MCP tools** | Every action node maps to a tool call (RuFlo's ~210 MCP tools, your custom servers, or shell). The planner schedules them in parallel where the dependency graph allows. |
+| 🚀 | **Zero install to try** | Open [goal.ruv.io](https://goal.ruv.io/), describe a goal, watch it run. Source lives in [`v3/goal_ui/`](v3/goal_ui/) — Vite + Supabase, self-hostable. |
+
+**Try it:** [https://goal.ruv.io/](https://goal.ruv.io/) for goals · [https://goal.ruv.io/agents](https://goal.ruv.io/agents) for live agents. **Run your own:** clone the `goal` branch and `cd v3/goal_ui && npm install && npm run dev`.
+
+### Agent Federation — Slack for Agents
+
+```
+Your Agent --> [ Remove secrets ] --> [ Sign message ] --> [ Encrypted channel ]
+                 Emails, SSNs,        Proves it came       No one reads it
+                 keys stripped         from you              in transit
+                                                                |
+                                                                v
+Their Agent <-- [ Block attacks ] <-- [ Check identity ] <------+
+                 Stops prompt          Rejects forgeries
+                 injection
+
+                          Audit trail on both sides.
+                  Trust builds over time. Bad behavior = instant downgrade.
+```
+
+Slack gave teams channels. Federation gives agents the same thing — **shared workspaces across trust boundaries**, where agents on different machines, orgs, or cloud regions can discover each other, prove who they are, and collaborate on tasks.
+
+The difference: some channels are trusted, some aren't. [`@claude-flow/plugin-agent-federation`](https://github.com/ruvnet/ruflo/issues/1669) handles that automatically. Your agents join a federation, get verified via mTLS + ed25519, and start exchanging work — with PII stripped before anything leaves your node and every message auditable. Untrusted agents can still participate at lower privilege: they see discovery info, not your memory. As they prove reliable, trust upgrades. If they misbehave, they get downgraded instantly — no human in the loop required.
+
+You don't configure handshakes or manage certificates. You `federation init`, `federation join`, and your agents start talking. The protocol handles identity, the PII pipeline handles data safety, and the audit trail handles compliance.
+
+> **📘 Full user guide:** [`docs/federation/`](./docs/federation/) — setup, MCP tools, trust levels, circuit breaker, and the (opt-in) WireGuard mesh layer that ties packet-layer reachability to federation trust. ADR-111 deep-dive at [`docs/federation/phase7-mesh-bringup.md`](./docs/federation/phase7-mesh-bringup.md).
+
+<details>
+<summary><strong>Federation capabilities</strong></summary>
+
+| | Capability | How it works |
+|---|---|---|
+| 🔒 | **Zero-trust federation** | Remote agents start untrusted. Identity proven via mTLS + ed25519 challenge-response. No API keys, no shared secrets. |
+| 🛡️ | **PII-gated data flow** | 14-type detection pipeline scans every outbound message. Per-trust-level policies: BLOCK, REDACT, HASH, or PASS. Adaptive calibration reduces false positives. |
+| 📊 | **Behavioral trust scoring** | Formula (`0.4×success + 0.2×uptime + 0.2×threat + 0.2×integrity`) continuously evaluates peers. Upgrades require history; downgrades are instant. |
+| 📋 | **Compliance built-in** | HIPAA, SOC2, GDPR audit trails as compliance modes. Every federation event produces a structured record searchable via HNSW. |
+| 🤝 | **9 MCP tools + 10 CLI commands** | Full lifecycle: `federation_init`, `federation_send`, `federation_trust`, `federation_audit`, and more. |
+
+</details>
+
+<details>
+<summary><strong>Example: two teams sharing fraud signals without sharing customer data</strong></summary>
+
+```bash
+# Team A: initialize federation and generate keypair
+npx claude-flow@latest federation init
+
+# Team A: join Team B's federation endpoint
+npx claude-flow@latest federation join wss://team-b.example.com:8443
+
+# Team A: send a task — PII is stripped automatically before it leaves
+npx claude-flow@latest federation send --to team-b --type task-request \
+  --message "Analyze transaction patterns for account anomalies"
+
+# Team A: check peer trust levels and session health
+npx claude-flow@latest federation status
+```
+
+</details>
+
+See [issue #1669](https://github.com/ruvnet/ruflo/issues/1669) for the complete architecture, trust model, and implementation roadmap.
+
+```bash
+# Claude Code plugin
+/plugin install ruflo-federation@ruflo
+
+# Or via CLI
+npx claude-flow@latest plugins install @claude-flow/plugin-agent-federation
+```
+
+<details>
+<summary><strong>Claude Code: With vs Without Ruflo</strong></summary>
+
+| Capability | Claude Code Alone | + Ruflo |
+|------------|-------------------|---------|
+| Agent Collaboration | Isolated, no shared context | Swarms with shared memory and consensus |
+| Coordination | Manual orchestration | Queen-led hierarchy (Raft, Byzantine, Gossip) |
+| Memory | Session-only | HNSW vector memory with sub-ms retrieval |
+| Learning | Static behavior | SONA self-learning with pattern matching |
+| Task Routing | You decide | Intelligent routing (89% accuracy) |
+| Background Workers | None | 12 auto-triggered workers |
+| LLM Providers | Anthropic only | 5 providers with failover |
+| Security | Standard | CVE-hardened with AIDefence |
+
+</details>
+
+<details>
+<summary><strong>Architecture overview</strong></summary>
+
+```
+User --> Claude Code / CLI
+          |
+          v
+    Orchestration Layer
+    (MCP Server, Router, 27 Hooks)
+          |
+          v
+    Swarm Coordination
+    (Queen, Topology, Consensus)
+          |
+          v
+    100+ Specialized Agents
+    (coder, tester, reviewer, architect, security...)
+          |
+          v
+    Memory & Learning
+    (AgentDB, HNSW, SONA, ReasoningBank)
+          |
+          v
+    LLM Providers
+    (Claude, GPT, Gemini, Cohere, Ollama)
+```
+
+</details>
+
+---
+
+## Documentation
+
+Three docs for three audiences:
+
+| Doc | When to read it |
+|-----|-----------------|
+| **[Status](docs/STATUS.md)** | See what currently works — capability counts, test baselines, recent fixes, what's next. The *is-it-ready* doc. |
+| **[User Guide](docs/USERGUIDE.md)** | Daily reference — every command, every config flag, every plugin. The *how-do-I* doc. |
+| **[Verification](verification.md)** | Cryptographically prove your installed bytes match the signed witness — `ruflo verify`. The *trust-but-verify* doc. |
+
+User Guide section index:
+
+| Section | Topics |
+|---------|--------|
+| [Quick Start](docs/USERGUIDE.md#quick-start) | Installation, prerequisites, install profiles |
+| [Core Features](docs/USERGUIDE.md#-core-features) | MCP tools, agents, memory, neural learning |
+| [Intelligence & Learning](docs/USERGUIDE.md#-intelligence--learning) | Hooks, workers, SONA, model routing |
+| [Swarm & Coordination](docs/USERGUIDE.md#-swarm--coordination) | Topologies, consensus, hive mind |
+| [Security](docs/USERGUIDE.md#%EF%B8%8F-security) | AIDefence, CVE remediation, validation |
+| [Ecosystem](docs/USERGUIDE.md#-ecosystem--integrations) | RuVector, agentic-flow, Flow Nexus |
+| [Configuration](docs/USERGUIDE.md#%EF%B8%8F-configuration--reference) | Environment variables, config schema |
+| [Plugin Marketplace](https://ruvnet.github.io/ruflo) | Browse and install plugins |
+
+---
+
+## Support
+
+| Resource | Link |
+|----------|------|
+| Documentation | [User Guide](docs/USERGUIDE.md) |
+| Issues & Bugs | [GitHub Issues](https://github.com/ruvnet/claude-flow/issues) |
+| Enterprise | [ruv.io](https://ruv.io) |
+| Community | [Agentics Foundation Discord](https://discord.com/invite/dfxmpwkG2D) |
+| Powered by | [Cognitum.one](https://cognitum.one) |
+
+## License
+
+MIT - [RuvNet](https://github.com/ruvnet)
