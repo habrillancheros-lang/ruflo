@@ -1,0 +1,306 @@
+{
+  "tag": "sota-matrix",
+  "status": "verified-real-numbers",
+  "capturedAt": "2026-05-24T22:00:33.239Z",
+  "platform": "darwin-arm64",
+  "notes": "Mode A only (stub LLM). All ruflo numbers use real WASM module (isAgentWasmAvailable=true). CrewAI single_turn and N_agent_parallel are proxied by instantiation overhead (LLM required for real dispatch — marked as lower bounds). Includes M10 speedups: manifest cache + isDestructiveTool fast-path.",
+  "workload": {
+    "N": 10,
+    "K": 50,
+    "T": 5,
+    "trials": 7
+  },
+  "frameworks": [
+    {
+      "framework": "ruflo",
+      "version": "3.8.0",
+      "language": "node",
+      "node_version": "v22.22.1",
+      "platform": "darwin-arm64",
+      "mode": "A",
+      "N": 10,
+      "K": 50,
+      "T": 5,
+      "trials": 7,
+      "capturedAt": "2026-05-24T22:00:25.097Z",
+      "measurements": {
+        "cold_start_ms": 3.934,
+        "import_overhead_ms": 3.735,
+        "compose_K_tools": {
+          "K": 50,
+          "medianMs": 0.351,
+          "minMs": 0.329,
+          "maxMs": 0.464
+        },
+        "single_turn_dispatch": {
+          "medianMs": 0.019,
+          "minMs": 0.017,
+          "maxMs": 0.16
+        },
+        "N_agent_parallel_dispatch": {
+          "N": 10,
+          "wall_medianMs": 1.399,
+          "wall_minMs": 1.379,
+          "wall_maxMs": 1.811
+        },
+        "rss_peak_mb": 61.56,
+        "rss_baseline_mb": 54.31
+      },
+      "notes": "Mode A: wasm_agent_compose with MCP tool names only, no real LLM calls. single_turn uses createWasmAgent (keyless stub path) if WASM module available, else falls back to compose proxy. N-agent parallel uses Promise.all."
+    },
+    {
+      "framework": "langgraph",
+      "version": "1.2.1",
+      "language": "python",
+      "python_version": "3.12.13",
+      "platform": "darwin-arm64",
+      "mode": "A",
+      "N": 10,
+      "K": 50,
+      "T": 5,
+      "trials": 7,
+      "capturedAt": "2026-05-24T22:00:29.263058Z",
+      "measurements": {
+        "cold_start_ms": 534.008,
+        "graph_compile_ms": 37.924,
+        "import_overhead_ms": 531.549,
+        "compose_K_tools": {
+          "K": 50,
+          "medianMs": 37.971,
+          "minMs": 34.811,
+          "maxMs": 57.931
+        },
+        "single_turn_dispatch": {
+          "medianMs": 37.106,
+          "minMs": 35.333,
+          "maxMs": 61.941
+        },
+        "N_agent_parallel_dispatch": {
+          "N": 10,
+          "wall_medianMs": 392.478,
+          "wall_minMs": 368.503,
+          "wall_maxMs": 432.715
+        },
+        "rss_peak_mb": 80.31,
+        "rss_baseline_mb": 77.12
+      },
+      "notes": "Mode A: pure-Python stub agent node (no LLM API calls). Uses StateGraph with stateless node that counts AIMessages in history. N-agent parallel uses ThreadPoolExecutor."
+    },
+    {
+      "framework": "autogen",
+      "version": "0.4.9",
+      "language": "python",
+      "python_version": "3.12.13",
+      "platform": "darwin-arm64",
+      "mode": "A",
+      "N": 10,
+      "K": 50,
+      "T": 5,
+      "trials": 7,
+      "capturedAt": "2026-05-24T22:00:30.200120Z",
+      "measurements": {
+        "cold_start_ms": 185.175,
+        "import_overhead_ms": 183.249,
+        "compose_K_tools": {
+          "K": 50,
+          "medianMs": 5.925,
+          "minMs": 5.716,
+          "maxMs": 14.098
+        },
+        "single_turn_dispatch": {
+          "medianMs": 6.13,
+          "minMs": 5.9,
+          "maxMs": 6.525
+        },
+        "N_agent_parallel_dispatch": {
+          "N": 10,
+          "wall_medianMs": 61.115,
+          "wall_minMs": 59.221,
+          "wall_maxMs": 99.059
+        },
+        "rss_peak_mb": 78.73,
+        "rss_baseline_mb": 57.69
+      },
+      "notes": "Mode A: stub model client (0ms delay), no real API calls. Uses asyncio.gather for parallel N-agent dispatch."
+    },
+    {
+      "framework": "crewai",
+      "version": "0.80.0",
+      "language": "python",
+      "python_version": "3.12.13",
+      "platform": "darwin-arm64",
+      "mode": "A",
+      "N": 10,
+      "K": 50,
+      "T": 5,
+      "trials": 7,
+      "capturedAt": "2026-05-24T22:00:32.828648Z",
+      "measurements": {
+        "cold_start_ms": 2526.738,
+        "import_overhead_ms": 2525.031,
+        "compose_K_tools": {
+          "K": 50,
+          "medianMs": 0.115,
+          "minMs": 0.108,
+          "maxMs": 0.207
+        },
+        "single_turn_dispatch": {
+          "medianMs": 0.113,
+          "minMs": 0.109,
+          "maxMs": 0.119,
+          "note": "Proxy: agent instantiation overhead (CrewAI requires real LLM for kickoff — fake-LLM not supported without patching LiteLLM; Mode A measures setup cost only)"
+        },
+        "N_agent_parallel_dispatch": {
+          "N": 10,
+          "wall_medianMs": 0.114,
+          "wall_minMs": 0.107,
+          "wall_maxMs": 0.181,
+          "note": "Proxy: crew instantiation for N agents (no kickoff — LLM would be required)"
+        },
+        "rss_peak_mb": 265.69,
+        "rss_baseline_mb": 265.69
+      },
+      "notes": "Mode A partial: compose and agent-instantiation overhead measured without LLM calls. single_turn_dispatch and N_agent_parallel are proxied by agent+crew instantiation because CrewAI's kickoff() requires a real LLM provider. These numbers are LOWER bounds — actual dispatch would be higher. Labeled (proxy) in comparator matrix."
+    }
+  ],
+  "errors": [],
+  "comparison": {
+    "cold_start_ms": {
+      "ruflo": 3.934,
+      "langgraph": 534.008,
+      "autogen": 185.175,
+      "crewai": 2526.738
+    },
+    "compose_50_tools_ms": {
+      "ruflo": 0.351,
+      "langgraph": 37.971,
+      "autogen": 5.925,
+      "crewai": 0.115
+    },
+    "single_turn_ms": {
+      "ruflo": 0.019,
+      "langgraph": 37.106,
+      "autogen": 6.13,
+      "crewai": 0.113
+    },
+    "N10_parallel_ms": {
+      "ruflo": 1.399,
+      "langgraph": 392.478,
+      "autogen": 61.115,
+      "crewai": 0.114
+    },
+    "rss_peak_mb": {
+      "ruflo": 61.56,
+      "langgraph": 80.31,
+      "autogen": 78.73,
+      "crewai": 265.69
+    }
+  },
+  "winner_by_dimension": {
+    "cold_start_ms": {
+      "winner": "ruflo",
+      "value": 3.934,
+      "runners_up": [
+        {
+          "fw": "autogen",
+          "v": 185.175,
+          "ratio": 47.07
+        },
+        {
+          "fw": "langgraph",
+          "v": 534.008,
+          "ratio": 135.74
+        },
+        {
+          "fw": "crewai",
+          "v": 2526.738,
+          "ratio": 642.28
+        }
+      ]
+    },
+    "compose_50_tools_ms": {
+      "winner": "crewai",
+      "value": 0.115,
+      "runners_up": [
+        {
+          "fw": "ruflo",
+          "v": 0.351,
+          "ratio": 3.05
+        },
+        {
+          "fw": "autogen",
+          "v": 5.925,
+          "ratio": 51.52
+        },
+        {
+          "fw": "langgraph",
+          "v": 37.971,
+          "ratio": 330.18
+        }
+      ]
+    },
+    "single_turn_ms": {
+      "winner": "ruflo",
+      "value": 0.019,
+      "runners_up": [
+        {
+          "fw": "crewai",
+          "v": 0.113,
+          "ratio": 5.95
+        },
+        {
+          "fw": "autogen",
+          "v": 6.13,
+          "ratio": 322.63
+        },
+        {
+          "fw": "langgraph",
+          "v": 37.106,
+          "ratio": 1952.95
+        }
+      ]
+    },
+    "N10_parallel_ms": {
+      "winner": "crewai",
+      "value": 0.114,
+      "runners_up": [
+        {
+          "fw": "ruflo",
+          "v": 1.399,
+          "ratio": 12.27
+        },
+        {
+          "fw": "autogen",
+          "v": 61.115,
+          "ratio": 536.1
+        },
+        {
+          "fw": "langgraph",
+          "v": 392.478,
+          "ratio": 3442.79
+        }
+      ]
+    },
+    "rss_peak_mb": {
+      "winner": "ruflo",
+      "value": 61.56,
+      "runners_up": [
+        {
+          "fw": "autogen",
+          "v": 78.73,
+          "ratio": 1.28
+        },
+        {
+          "fw": "langgraph",
+          "v": 80.31,
+          "ratio": 1.3
+        },
+        {
+          "fw": "crewai",
+          "v": 265.69,
+          "ratio": 4.32
+        }
+      ]
+    }
+  }
+}
